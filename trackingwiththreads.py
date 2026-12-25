@@ -4,6 +4,8 @@ import serial
 import threading
 import time
 
+from servo_link import servo_message
+
 mp_face_mesh = mp.solutions.face_mesh
 face_mesh = mp_face_mesh.FaceMesh()
 cap = cv2.VideoCapture(1)
@@ -24,9 +26,9 @@ def send_data_thread():
                 x = int(landmark.x * 800)
                 y = int(landmark.y * 400)
                 z = 0
-                string = 'X{0:d}Y{1:d}Z{2:d}'.format(x, y, z)
-                ArduinoSerial.write(string.encode('utf-8'))
-                print(string)
+                message = servo_message(x, y, z)
+                ArduinoSerial.write(message)
+                print(message.decode().strip())
         time.sleep(0.05)
 
 

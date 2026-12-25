@@ -321,8 +321,9 @@ def main():
 
             raw_dx = center[0] - frame_center[0]
             raw_dy = center[1] - frame_center[1]
-            smoothed_dx = int(SMOOTHING_ALPHA * raw_dx + (1 - SMOOTHING_ALPHA) * smoothed_dx)
-            smoothed_dy = int(SMOOTHING_ALPHA * raw_dy + (1 - SMOOTHING_ALPHA) * smoothed_dy)
+            # Kept as decimals: rounding down every frame would stop them just short of the real value
+            smoothed_dx = SMOOTHING_ALPHA * raw_dx + (1 - SMOOTHING_ALPHA) * smoothed_dx
+            smoothed_dy = SMOOTHING_ALPHA * raw_dy + (1 - SMOOTHING_ALPHA) * smoothed_dy
 
             top_shapes = sorted(stabilizer.smoothed_scores.items(),
                                  key=lambda kv: kv[1], reverse=True)
@@ -330,7 +331,7 @@ def main():
                           if score >= EXPRESSION_THRESHOLD][:TOP_N_EXPRESSIONS]
 
             panel_lines.append((f"Emotion: {emotion}", color))
-            panel_lines.append((f"dx={smoothed_dx} dy={smoothed_dy}", (255, 255, 255)))
+            panel_lines.append((f"dx={smoothed_dx:.0f} dy={smoothed_dy:.0f}", (255, 255, 255)))
             for name, score in top_shapes:
                 panel_lines.append((f"{name}: {score:.2f}", (0, 255, 0)))
         else:
