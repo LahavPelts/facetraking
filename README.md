@@ -20,6 +20,7 @@ It started as the vision system for a robot head: an Arduino with pan/tilt servo
 | `trackingwiththreads.py` | Sends the face position to the Arduino over serial, on a separate thread so the video stays smooth |
 | `Facemeshmodule.py`, `HandtrackingModule.py`, `FacedetectionModule.py` | Reusable detector classes: 468-point face mesh, hand landmarks, face boxes |
 | `mesh.py` | Minimal face mesh demo using cvzone |
+| `servo_link.py` | The message format between the computer and the Arduino |
 | `Arduino_Code/` | The servo sketch: reads positions over serial and moves the vertical (pin 10), horizontal (pin 9) and jaw (pin 6) servos |
 
 The emotion label is a rule-based estimate from the expression scores, not a trained emotion classifier, so treat it as a fun approximation.
